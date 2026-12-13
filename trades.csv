@@ -1,0 +1,5 @@
+trade_id,instrument,side,quantity,price,trade_date
+T001,UK Gilt 2030,BUY,1000000,98.50,2026-12-01
+T002,Bund Future,SELL,50,131.20,2026-12-01
+T003,UK Gilt 2030,SELL,500000,98.75,2026-12-02
+T004,GBP 5Y Swap,BUY,10000000,3.85,2026-12-02
