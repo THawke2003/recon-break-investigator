@@ -1,5 +1,5 @@
 import pandas as pd
-
+import numpy as np
 trades = pd.read_csv("trades.csv")
 broker = pd.read_csv("broker.csv")
 
@@ -14,6 +14,17 @@ suffixes = ("_ours","_broker"), indicator = True)
 recon["qty_difference"] = recon["quantity_ours"] - recon["quantity_broker"]
 recon["price_difference"] = recon["price_ours"] - recon["price_broker"]
 
+conditions = [
+    recon["_merge"] != "both",
+    recon["qty_difference"] != 0,
+    recon["price_difference"].abs() > 0.001,
+]
+labels = ["missing", "quantity", "price"]
+
+recon["break_type"] = np.select(conditions, labels, default="matched")
+
+
+
 # creates new column showing price and quantity differences
 
 breaks = recon[
@@ -25,6 +36,6 @@ breaks = recon[
 #!= - does not equal
 #| or
 
-print(breaks[["trade_id", "_merge", "qty_difference", "price_difference"]])
+print(breaks[["trade_id", "_merge", "qty_difference", "price_difference","break_type"]])
 
 #print(recon)
